@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteDefender - Cybersecurity Awareness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a0dad;
+            --primary-dark: #4b0082;
+            --primary-light: #9370db;
+            --secondary: #f0e6ff;
+            --accent: #ff5722;
+            --text: #333;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .credit {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        nav {
+            background-color: var(--primary-light);
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-item {
+            padding: 0.5rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 4px;
+            margin: 0 0.5rem;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-item:hover {
+            background-color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(106, 13, 173, 0.8), rgba(75, 0, 130, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%236a0dad"/><path d="M0 0L100 100" stroke="%234b0082" stroke-width="2"/><path d="M100 0L0 100" stroke="%234b0082" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e64a19;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .tool-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tool-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .tool-header i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tool-body {
+            padding: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .btn-tool {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .btn-tool:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            background-color: var(--secondary);
+            display: none;
+        }
+        
+        .strength-meter {
+            height: 10px;
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background-color 0.3s;
+            border-radius: 5px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .game-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .game-header {
+            background-color: var(--primary-light);
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        .game-body {
+            padding: 1.5rem;
+        }
+        
+        .game-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+        
+        .game-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Crossword Styles */
+        .crossword-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 40px);
+            grid-template-rows: repeat(10, 40px);
+            gap: 2px;
+            margin: 1rem auto;
+            justify-content: center;
+        }
+        
+        .crossword-cell {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            background-color: white;
+        }
+        
+        .crossword-cell.filled {
+            background-color: var(--secondary);
+        }
+        
+        .crossword-cell input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+        
+        .crossword-clues {
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+        
+        .crossword-clues h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .crossword-clues ul {
+            list-style-type: none;
+        }
+        
+        .crossword-clues li {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Memory Game Styles */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 10px;
+            margin: 1rem auto;
+            justify-content: center;
+        }
+        
+        .memory-card {
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card .front,
+        .memory-card .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+        }
+        
+        .memory-card .front {
+            background-color: var(--primary-light);
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card .back {
+            background-color: var(--primary);
+            font-size: 2.5rem;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        
+        /* Tips Section */
+        .tips-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tip-card {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tip-card:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .tip-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        .footer-links a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .tools-grid, .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .crossword-grid {
+                grid-template-columns: repeat(10, 30px);
+                grid-template-rows: repeat(10, 30px);
+            }
+            
+            .crossword-cell {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .memory-game {
+                grid-template-columns: repeat(4, 70px);
+                grid-template-rows: repeat(3, 70px);
+            }
+            
+            .memory-card {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .memory-card .back {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>ByteDefender</h1>
+            </div>
+            <div class="credit">By Sheikh Ammar From 9b2</div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="nav-item">Home</a>
+            <a href="#tools" class="nav-item">Security Tools</a>
+            <a href="#games" class="nav-item">Cyber Games</a>
+            <a href="#tips" class="nav-item">Security Tips</a>
+        </div>
+    </nav>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Empowering You with Cybersecurity Knowledge</h2>
+            <p>Learn how to protect yourself online with our interactive tools and games. Stay safe in the digital world with ByteDefender.</p>
+            <a href="#tools" class="btn">Explore Tools</a>
+        </div>
+    </section>
+    
+    <div class="container" id="tools">
+        <h2 class="section-title">Security Tools</h2>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-header">
+                    <i class="fas fa-key"></i>
+                    <h3>Password Generator</h3>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="password-length">Password Length</label>
+                        <input type="number" id="password-length" class="form-control" value="12" min="8" max="30">
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="uppercase" checked> Include Uppercase</label>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="numbers" checked> Include Numbers</label>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="symbols" checked> Include Symbols</label>
+                    </div>
+                    <button class="btn-tool" id="generate-password">Generate Password</button>
+                    <div class="result" id="password-result">
+                        <strong>Generated Password:</strong> 
+                        <span id="generated-password"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <div class="tool-header">
+                    <i class="fas fa-lock"></i>
+                    <h3>Password Strength Checker</h3>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="password-input">Enter Password</label>
+                        <input type="text" id="password-input" class="form-control" placeholder="Type your password">
+                    </div>
+                    <div class="strength-meter">
+                        <div class="strength-fill" id="strength-fill"></div>
+                    </div>
+                    <div class="result" id="strength-result">
+                        <strong>Strength:</strong> 
+                        <span id="strength-text">None</span>
+                    </div>
+                    <div id="password-feedback"></div>
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <div class="tool-header">
+                    <i class="fas fa-link"></i>
+                    <h3>Link Safety Checker</h3>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="link-input">Enter URL to Check</label>
+                        <input type="text" id="link-input" class="form-control" placeholder="https://example.com">
+                    </div>
+                    <button class="btn-tool" id="check-link">Check Link</button>
+                    <div class="result" id="link-result">
+                        <strong>Result:</strong> 
+                        <span id="link-status">Not checked yet</span>
+                    </div>
+                    <div id="link-feedback"></div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="games">Cyber Security Games</h2>
+        <div class="games-grid">
+            <div class="game-card">
+                <div class="game-header">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Phishing Quiz</h3>
+                </div>
+                <div class="game-body">
+                    <p>Test your ability to identify phishing attempts in this interactive quiz.</p>
+                    <a href="#" class="game-btn" id="start-quiz">Start Quiz</a>
+                    <div id="quiz-container" style="display: none; margin-top: 1rem;">
+                        <div id="quiz-question"></div>
+                        <div id="quiz-options" style="margin-top: 1rem;"></div>
+                        <div id="quiz-feedback" style="margin-top: 1rem; font-weight: bold;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-card">
+                <div class="game-header">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <h3>Password Crossword</h3>
+                </div>
+                <div class="game-body">
+                    <p>Solve the crossword puzzle with cybersecurity terms and concepts.</p>
+                    <button class="game-btn" id="start-crossword">Play Crossword</button>
+                    <div id="crossword-container" style="display: none;">
+                        <div class="crossword-grid" id="crossword"></div>
+                        <div class="game-stats">
+                            <span>Solved: <span id="solved-count">0</span>/5</span>
+                            <button class="btn-tool" id="check-crossword" style="width: auto; padding: 0.5rem 1rem;">Check Answers</button>
+                        </div>
+                        <div class="crossword-clues">
+                            <h4>Across:</h4>
+                            <ul>
+                                <li>2. A secret word or phrase used to gain access to a system</li>
+                                <li>4. The process of converting data into a code to prevent unauthorized access</li>
+                                <li>5. A type of malware that replicates itself and spreads to other computers</li>
+                            </ul>
+                            <h4>Down:</h4>
+                            <ul>
+                                <li>1. A person who attempts to gain unauthorized access to computer systems</li>
+                                <li>3. fraudulent attempt to obtain sensitive information by disguising as a trustworthy entity</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-card">
+                <div class="game-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Security Match</h3>
+                </div>
+                <div class="game-body">
+                    <p>Match security terms with their definitions in this memory game.</p>
+                    <button class="game-btn" id="start-memory">Play Matching Game</button>
+                    <div id="memory-container" style="display: none;">
+                        <div class="memory-game" id="memory-game"></div>
+                        <div class="game-stats">
+                            <span>Moves: <span id="move-count">0</span></span>
+                            <span>Pairs found: <span id="pairs-count">0</span>/6</span>
+                        </div>
+                        <div id="memory-message" style="margin-top: 1rem; font-weight: bold;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="tips">Cybersecurity Tips</h2>
+        <div class="tips-container">
+            <div class="tip-card">
+                <h4><i class="fas fa-key"></i> Strong Passwords</h4>
+                <p>Use a combination of uppercase and lowercase letters, numbers, and special characters. Avoid using personal information or common words.</p>
+            </div>
+            <div class="tip-card">
+                <h4><i class="fas fa-sync-alt"></i> Regular Updates</h4>
+                <p>Keep your operating system, applications, and antivirus software updated to protect against the latest threats.</p>
+            </div>
+            <div class="tip-card">
+                <h4><i class="fas fa-envelope"></i> Phishing Awareness</h4>
+                <p>Be cautious of unsolicited emails, especially those asking for personal information or containing suspicious links.</p>
+            </div>
+            <div class="tip-card">
+                <h4><i class="fas fa-wifi"></i> Secure Connections</h4>
+                <p>Avoid using public Wi-Fi for sensitive transactions. If necessary, use a VPN to encrypt your connection.</p>
+            </div>
+            <div class="tip-card">
+                <h4><i class="fas fa-cloud-download-alt"></i> Backup Data</h4>
+                <p>Regularly backup your important files to an external drive or cloud storage to protect against ransomware attacks.</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p>ByteDefender - Cybersecurity Awareness Platform</p>
+            <p>This is a school IT project created for educational purposes only.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Contact</a>
+            </div>
+            <p>&copy; 2023 ByteDefender | By Sheikh Ammar From 9b2</p>
+        </div>
+    </footer>
+
+    <script>
+        // Password Generator
+        document.getElementById('generate-password').addEventListener('click', function() {
+            const length = document.getElementById('password-length').value;
+            const uppercase = document.getElementById('uppercase').checked;
+            const numbers = document.getElementById('numbers').checked;
+            const symbols = document.getElementById('symbols').checked;
+            
+            const lowerChars = 'abcdefghijklmnopqrstuvwxyz';
+            const upperChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const numberChars = '0123456789';
+            const symbolChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            let chars = lowerChars;
+            if (uppercase) chars += upperChars;
+            if (numbers) chars += numberChars;
+            if (symbols) chars += symbolChars;
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            document.getElementById('generated-password').textContent = password;
+            document.getElementById('password-result').style.display = 'block';
+        });
+        
+        // Password Strength Checker
+        document.getElementById('password-input').addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            let feedback = '';
+            
+            if (password.length === 0) {
+                document.getElementById('strength-result').style.display = 'none';
+                document.getElementById('strength-fill').style.width = '0%';
+                document.getElementById('password-feedback').innerHTML = '';
+                return;
+            }
+            
+            document.getElementById('strength-result').style.display = 'block';
+            
+            // Length check
+            if (password.length < 8) {
+                feedback += '<p style="color:var(--accent);">Password should be at least 8 characters long.</p>';
+            } else {
+                strength += 1;
+            }
+            
+            // Complexity checks
+            if (/[a-z]/.test(password)) strength += 1;
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            
+            // Common password check
+            const commonPasswords = ['password', '123456', 'qwerty', 'letmein', 'welcome'];
+            if (commonPasswords.includes(password.toLowerCase())) {
+                strength = 1;
+                feedback += '<p style="color:var(--accent);">This is a commonly used password. Avoid using common words.</p>';
+            }
+            
+            // Update strength meter
+            let strengthPercent = 0;
+            let strengthText = '';
+            let strengthColor = '';
+            
+            if (strength <= 2) {
+                strengthPercent = 25;
+                strengthText = 'Weak';
+                strengthColor = '#ff4d4d';
+            } else if (strength === 3) {
+                strengthPercent = 50;
+                strengthText = 'Fair';
+                strengthColor = '#ffa64d';
+            } else if (strength === 4) {
+                strengthPercent = 75;
+                strengthText = 'Good';
+                strengthColor = '#33cc33';
+            } else {
+                strengthPercent = 100;
+                strengthText = 'Strong';
+                strengthColor = '#008000';
+            }
+            
+            document.getElementById('strength-fill').style.width = strengthPercent + '%';
+            document.getElementById('strength-fill').style.backgroundColor = strengthColor;
+            document.getElementById('strength-text').textContent = strengthText;
+            document.getElementById('strength-text').style.color = strengthColor;
+            
+            // Provide feedback
+            if (strength <= 2) {
+                feedback += '<p style="color:var(--accent);">Try adding uppercase letters, numbers, or special characters.</p>';
+            }
+            
+            document.getElementById('password-feedback').innerHTML = feedback;
+        });
+        
+        // Link Safety Checker
+        document.getElementById('check-link').addEventListener('click', function() {
+            const url = document.getElementById('link-input').value;
+            document.getElementById('link-result').style.display = 'block';
+            
+            if (!url) {
+                document.getElementById('link-status').textContent = 'Please enter a URL';
+                document.getElementById('link-status').style.color = 'var(--accent)';
+                return;
+            }
+            
+            // Simple checks for demonstration
+            let isSafe = true;
+            let feedback = '';
+            
+            // Check for HTTP (not HTTPS)
+            if (url.startsWith('http://')) {
+                feedback += '<p style="color:var(--accent);">Warning: This site uses HTTP instead of HTTPS, which may not be secure.</p>';
+                isSafe = false;
+            }
+            
+            // Check for suspicious domains
+            const suspiciousDomains = ['free-money', 'win-prize', 'claim-reward'];
+            if (suspiciousDomains.some(domain => url.includes(domain))) {
+                feedback += '<p style="color:var(--accent);">Warning: This domain looks suspicious.</p>';
+                isSafe = false;
+            }
+            
+            // Check for excessive special characters
+            if ((url.match(/-/g) || []).length > 3) {
+                feedback += '<p style="color:var(--accent);">Warning: Excessive hyphens in domain can be a sign of malicious sites.</p>';
+                isSafe = false;
+            }
+            
+            if (isSafe) {
+                document.getElementById('link-status').textContent = 'This link appears safe';
+                document.getElementById('link-status').style.color = 'green';
+                feedback = '<p style="color:green;">No obvious red flags detected. Always exercise caution with unfamiliar links.</p>';
+            } else {
+                document.getElementById('link-status').textContent = 'Use caution with this link';
+                document.getElementById('link-status').style.color = 'var(--accent)';
+            }
+            
+            document.getElementById('link-feedback').innerHTML = feedback;
+        });
+        
+        // Phishing Quiz
+        document.getElementById('start-quiz').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('quiz-container').style.display = 'block';
+            
+            const questions = [
+                {
+                    question: "You receive an email from your 'bank' asking you to confirm your account details by clicking a link. What should you do?",
+                    options: [
+                        "Click the link and enter your details",
+                        "Call your bank using the number from their official website",
+                        "Forward the email to your friends to warn them"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "Which of these is a sign of a phishing email?",
+                    options: [
+                        "Professional logo and branding",
+                        "Urgent language requiring immediate action",
+                        "Proper grammar and spelling"
+                    ],
+                    correct: 1
+                }
+            ];
+            
+            let currentQuestion = 0;
+            
+            function showQuestion() {
+                const question = questions[currentQuestion];
+                document.getElementById('quiz-question').textContent = question.question;
+                
+                const optionsHtml = question.options.map((option, index) => 
+                    `<div style="margin-bottom: 0.5rem;">
+                        <input type="radio" name="quiz-answer" value="${index}" id="option-${index}">
+                        <label for="option-${index}">${option}</label>
+                    </div>`
+                ).join('');
+                
+                document.getElementById('quiz-options').innerHTML = optionsHtml;
+                document.getElementById('quiz-feedback').textContent = '';
+                
+                // Add event listeners to options
+                const inputs = document.querySelectorAll('input[name="quiz-answer"]');
+                inputs.forEach(input => {
+                    input.addEventListener('change', function() {
+                        const selected = parseInt(this.value);
+                        if (selected === question.correct) {
+                            document.getElementById('quiz-feedback').textContent = 'Correct!';
+                            document.getElementById('quiz-feedback').style.color = 'green';
+                        } else {
+                            document.getElementById('quiz-feedback').textContent = 'Incorrect. Try again.';
+                            document.getElementById('quiz-feedback').style.color = 'var(--accent)';
+                        }
+                        
+                        // Move to next question after a delay
+                        setTimeout(() => {
+                            currentQuestion++;
+                            if (currentQuestion < questions.length) {
+                                showQuestion();
+                            } else {
+                                document.getElementById('quiz-container').innerHTML = '<p>Quiz completed! Thanks for playing.</p>';
+                            }
+                        }, 1500);
+                    });
+                });
+            }
+            
+            showQuestion();
+        });
+        
+        // Crossword Puzzle
+        document.getElementById('start-crossword').addEventListener('click', function() {
+            document.getElementById('crossword-container').style.display = 'block';
+            
+            // Create crossword grid
+            const crossword = document.getElementById('crossword');
+            crossword.innerHTML = '';
+            
+            // Define crossword structure (0 = empty, 1 = cell with input)
+            const gridStructure = [
+                [0,1,0,0,0,0,0,0,0,0],
+                [1,1,1,1,1,1,1,1,0,0],
+                [0,1,0,0,0,0,0,1,0,0],
+                [0,1,0,0,0,0,0,1,0,0],
+                [0,1,0,0,0,0,0,1,0,0],
+                [0,1,0,0,0,0,0,1,0,0],
+                [0,1,0,0,0,0,0,1,0,0],
+                [0,1,1,1,1,1,1,1,0,0],
+                [0,0,0,0,0,0,0,1,0,0],
+                [0,0,0,0,0,0,0,0,0,0]
+            ];
+            
+            // Answers for the crossword
+            const answers = {
+                '1-2': 'hacker',     // Down 1
+                '0-1': 'password',   // Across 2
+                '1-7': 'encryption', // Across 4
+                '7-2': 'virus',      // Across 5
+                '1-1': 'phishing'    // Down 3
+            };
+            
+            // Create the grid
+            for (let i = 0; i < 10; i++) {
+                for (let j = 0; j < 10; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'crossword-cell';
+                    
+                    if (gridStructure[i][j] === 1) {
+                        const input = document.createElement('input');
+                        input.type = 'text';
+                        input.maxLength = 1;
+                        input.dataset.row = i;
+                        input.dataset.col = j;
+                        cell.appendChild(input);
+                        cell.classList.add('filled');
+                    }
+                    
+                    crossword.appendChild(cell);
+                }
+            }
+            
+            // Check crossword answers
+            document.getElementById('check-crossword').addEventListener('click', function() {
+                const inputs = document.querySelectorAll('#crossword input');
+                let solved = 0;
+                
+                inputs.forEach(input => {
+                    const row = input.dataset.row;
+                    const col = input.dataset.col;
+                    const key = `${row}-${col}`;
+                    
+                    if (answers[key]) {
+                        // This is the start of a word
+                        const word = answers[key];
+                        let allCorrect = true;
+                        
+                        // Check each letter of the word
+                        for (let i = 0; i < word.length; i++) {
+                            let checkRow, checkCol;
+                            
+                            if (key === '0-1') { // Across - password
+                                checkRow = parseInt(row);
+                                checkCol = parseInt(col) + i;
+                            } else if (key === '1-7') { // Across - encryption
+                                checkRow = parseInt(row) + i;
+                                checkCol = parseInt(col);
+                            } else if (key === '7-2') { // Across - virus
+                                checkRow = parseInt(row);
+                                checkCol = parseInt(col) + i;
+                            } else if (key === '1-2') { // Down - hacker
+                                checkRow = parseInt(row) + i;
+                                checkCol = parseInt(col);
+                            } else if (key === '1-1') { // Down - phishing
+                                checkRow = parseInt(row) + i;
+                                checkCol = parseInt(col);
+                            }
+                            
+                            const cellInput = document.querySelector(`#crossword input[data-row="${checkRow}"][data-col="${checkCol}"]`);
+                            if (cellInput && cellInput.value.toLowerCase() === word[i]) {
+                                cellInput.style.backgroundColor = '#c8f7c8';
+                            } else if (cellInput) {
+                                cellInput.style.backgroundColor = '#ffcccc';
+                                allCorrect = false;
+                            }
+                        }
+                        
+                        if (allCorrect) {
+                            solved++;
+                        }
+                    }
+                });
+                
+                document.getElementById('solved-count').textContent = solved;
+                
+                if (solved === 5) {
+                    alert('Congratulations! You solved the crossword puzzle!');
+                }
+            });
+        });
+        
+        // Memory Matching Game
+        document.getElementById('start-memory').addEventListener('click', function() {
+            document.getElementById('memory-container').style.display = 'block';
+            
+            const memoryGame = document.getElementById('memory-game');
+            memoryGame.innerHTML = '';
+            
+            // Card pairs - term and definition
+            const cards = [
+                { term: 'Firewall', definition: 'A network security system that monitors and controls incoming and outgoing network traffic' },
+                { term: 'Malware', definition: 'Software specifically designed to disrupt, damage, or gain unauthorized access to a computer system' },
+                { term: 'Ransomware', definition: 'A type of malware that threatens to publish the victim\'s data or perpetually block access to it unless a ransom is paid' },
+                { term: 'VPN', definition: 'Virtual Private Network - extends a private network across a public network, enabling users to send and receive data across shared or public networks' },
+                { term: '2FA', definition: 'Two-Factor Authentication - a security process in which users provide two different authentication factors to verify themselves' },
+                { term: 'Phishing', definition: 'A cybercrime in which a target or targets are contacted by email, telephone or text message by someone posing as a legitimate institution' }
+            ];
+            
+            // Duplicate the cards to create pairs and shuffle
+            let gameCards = [...cards, ...cards];
+            gameCards.sort(() => Math.random() - 0.5);
+            
+            let flippedCards = [];
+            let matchedPairs = 0;
+            let moveCount = 0;
+            
+            // Create the game cards
+            gameCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card';
+                cardElement.dataset.index = index;
+                cardElement.dataset.term = card.term;
+                cardElement.dataset.definition = card.definition;
+                
+                cardElement.innerHTML = `
+                    <div class="front">${card.term}</div>
+                    <div class="back"><i class="fas fa-shield-alt"></i></div>
+                `;
+                
+                cardElement.addEventListener('click', function() {
+                    if (flippedCards.length < 2 && !flippedCards.includes(this) && !this.classList.contains('flipped')) {
+                        this.classList.add('flipped');
+                        flippedCards.push(this);
+                        
+                        if (flippedCards.length === 2) {
+                            moveCount++;
+                            document.getElementById('move-count').textContent = moveCount;
+                            
+                            // Check for match
+                            const firstCard = flippedCards[0];
+                            const secondCard = flippedCards[1];
+                            
+                            if (firstCard.dataset.term === secondCard.dataset.term) {
+                                // Match found
+                                matchedPairs++;
+                                document.getElementById('pairs-count').textContent = matchedPairs;
+                                
+                                flippedCards = [];
+                                
+                                if (matchedPairs === 6) {
+                                    document.getElementById('memory-message').textContent = 'Congratulations! You found all matches!';
+                                    document.getElementById('memory-message').style.color = 'green';
+                                }
+                            } else {
+                                // No match - flip back
+                                setTimeout(() => {
+                                    firstCard.classList.remove('flipped');
+                                    secondCard.classList.remove('flipped');
+                                    flippedCards = [];
+                                }, 1000);
+                            }
+                        }
+                    }
+                });
+                
+                memoryGame.appendChild(cardElement);
+            });
+            
+            // Reset counters
+            document.getElementById('move-count').textContent = '0';
+            document.getElementById('pairs-count').textContent = '0';
+            document.getElementById('memory-message').textContent = '';
+        });
+    </script>
+</body>
+</html>
